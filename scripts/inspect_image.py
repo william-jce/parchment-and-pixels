@@ -26,22 +26,30 @@ def describe_image(image: npt.NDArray[np.uint8]) -> None:
     print(f"Mean intensity: {image.mean():.2f}")
 
 
-def display_image(image: npt.NDArray[np.uint8]) -> None:
+def plot_image(image: npt.NDArray[np.uint8]) -> None:
     _, ax = plt.subplots()
 
     ax.imshow(image, cmap="gray", vmin=0, vmax=255)
     ax.set_title("Greyscale Image Render")
     ax.set_axis_off()
 
-    plt.show()
-
 
 def main() -> None:
     path = Path("data/raw/sample.png")
     image = load_greyscale(path)
 
-    describe_image(image)
-    display_image(image)
+    paper_with_speck = image[1105:1145, 610:650]
+    letter_e = image[1170:1210, 620:660]
+
+    print("Paper with speck")
+    describe_image(paper_with_speck)
+    plot_image(paper_with_speck)
+
+    print("Letter e")
+    describe_image(letter_e)
+    plot_image(letter_e)
+
+    plt.show()
 
 
 if __name__ == "__main__":
